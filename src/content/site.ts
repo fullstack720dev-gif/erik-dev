@@ -129,8 +129,17 @@ export type Work = {
   year: string;
 };
 
-// Selected work, e.g. public projects or open-source contributions.
-// The section and its nav link stay hidden while this list is empty.
+// Selected work. The section and its nav link appear as soon as this list has an entry.
+// Describe what YOU built or owned on each project. Copy the template below,
+// uncomment it, and fill it in:
+//
+//   {
+//     title: "Project name",
+//     summary: "What you personally built or led, and the outcome.",
+//     tags: ["Company", "Tech", "Tech"],
+//     year: "2024",
+//     href: "https://link-to-public-reference",
+//   },
 export const work: Work[] = [];
 
 export type Credential = {
@@ -140,6 +149,11 @@ export type Credential = {
   href?: string;
 };
 
-// Awards and certifications. Each block stays hidden while its list is empty.
+// Awards and certifications. The section appears as soon as either list has an entry.
+// `href` is optional: point it at the issuer's verification page (e.g. Credly).
+//
+//   { title: "Certification name", issuer: "Issuer", year: "2024", href: "https://verify-link" },
 export const awards: Credential[] = [];
-export const certifications: Credential[] = [];
+export const certifications: Credential[] = [
+  { title: "Microsoft Certified: Azure Developer Associate", issuer: "Microsoft", year: "2021" },
+];
