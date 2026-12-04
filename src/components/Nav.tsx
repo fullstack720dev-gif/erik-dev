@@ -7,6 +7,7 @@ const allLinks = [
   { href: "#journey", label: "Journey", key: "journey" },
   { href: "#work", label: "Work", key: "work" },
   { href: "#recognition", label: "Recognition", key: "recognition" },
+  { href: "#play", label: "Play", key: "play" },
   { href: "#contact", label: "Contact", key: "contact" },
 ];
 

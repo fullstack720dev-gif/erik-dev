@@ -16,7 +16,7 @@ export const site = {
   headline: ["I write code", "that survives"],
   rotating: ["Mondays.", "3 a.m. pages.", "real traffic.", "code review.", "the real world."],
   intro:
-    "Senior engineer in sunny San Diego. Nine years of shipping things to production, getting paged when they break, and making sure they never break the same way twice.",
+    "Senior engineer in sunny San Diego. 9+ years of shipping things to production, getting paged when they break, and making sure they never break the same way twice.",
   currently: "Open to the next big build",
 
   email: "brandonma995@outlook.com",
@@ -65,15 +65,15 @@ export type JourneyStep = {
 // Career journey, oldest first, told as chapters.
 export const journey: JourneyStep[] = [
   {
-    chapter: "The spark",
+    chapter: "Where it clicked",
     period: "2013 — 2017",
     title: "B.S. Computer Science",
     org: "San Diego State University",
     place: "San Diego, CA",
-    logo: { mark: "SDSU", color: "#c41230" },
+    logo: { mark: "SDSU", color: "#c41230", src: "https://www.google.com/s2/favicons?sz=128&domain=sdsu.edu" },
     story:
-      "Four years of algorithms, all-nighters, and figuring out that I liked building things people actually use more than acing the theory exam.",
-    learned: ["Fundamentals", "Shipping side projects", "Learning how to learn"],
+      "Four years of fundamentals, late-night labs and side projects, and the moment I realized I'd rather build things people use than just pass the exam.",
+    learned: ["CS fundamentals", "Learning how to learn", "Building for fun"],
   },
   {
     chapter: "First taste of Big Tech",
@@ -81,21 +81,21 @@ export const journey: JourneyStep[] = [
     title: "Software Engineering Intern",
     org: "Microsoft",
     place: "San Diego, CA",
-    logo: { mark: "MSFT", color: "#00a4ef" },
+    logo: { mark: "MSFT", color: "#00a4ef", src: "/logos/microsoft.svg" },
     story:
-      "Built an internal tool that replaced a spreadsheet the QA team dreaded, then demoed it to the whole team. First lesson: the best software quietly removes a chore.",
-    learned: ["Real code review", "Team Git workflows", "Demoing my work"],
+      "My first look at how a world-class engineering team works day to day. Real code reviews, real standards, real users. I went back to school with a much higher bar for my own code.",
+    learned: ["Code review culture", "Team workflows", "Raising the bar"],
   },
   {
-    chapter: "Learning to ship at scale",
+    chapter: "Learning to ship",
     period: "2017 — 2020",
     title: "Software Engineer II",
     org: "Cisco",
     place: "San Jose, CA",
-    logo: { mark: "cisco", color: "#049fd9" },
+    logo: { mark: "cisco", color: "#049fd9", src: "/logos/cisco.svg" },
     story:
-      "Joined the team behind the portal support engineers use to manage network devices. Learned what it takes to keep a system healthy for hundreds of daily users, and how to debug the stuff that only breaks behind a corporate proxy.",
-    learned: ["APIs people rely on", "Release discipline", "Debugging the weird ones"],
+      "First full-time role, building enterprise software in the networking world. This is where I learned to ship on a schedule, keep things running for real users, and enjoy digging into the weird bugs.",
+    learned: ["Shipping on schedule", "Production mindset", "Debugging instincts"],
   },
   {
     chapter: "Data that really matters",
@@ -103,21 +103,21 @@ export const journey: JourneyStep[] = [
     title: "Senior Software Engineer",
     org: "Datavant",
     place: "San Francisco, CA · Remote",
-    logo: { mark: "datavant", color: "#7b61ff" },
+    logo: { mark: "datavant", color: "#7b61ff", src: "https://www.google.com/s2/favicons?sz=128&domain=datavant.com" },
     story:
-      "Moved into healthcare data, where privacy isn't a feature but the whole point. Owned services that moved sensitive records between partners, carried the pager, and got comfortable owning things end to end.",
-    learned: ["Owning on-call", "Privacy by design", "Infra as code"],
+      "Healthcare data, where privacy isn't a feature but the whole point. I grew from shipping features to owning services end to end, pager included.",
+    learned: ["End-to-end ownership", "Privacy first", "Remote collaboration"],
   },
   {
     chapter: "Leading from the keyboard",
-    period: "2023 — Now",
+    period: "2023 — Nov 2026",
     title: "Senior Software Engineer",
     org: "Xoriant",
     place: "Sunnyvale, CA · Remote",
-    logo: { mark: "xoriant", color: "#ff6a3d" },
+    logo: { mark: "xoriant", color: "#ff6a3d", src: "https://www.google.com/s2/favicons?sz=128&domain=xoriant.com" },
     story:
-      "Leading core platform work for a healthcare client: modernizing legacy services, making deploys fast and boring, and writing the runbooks that let everyone sleep through the night. Also early on AI-assisted development, and the one who double-checks what the AI wrote.",
-    learned: ["Technical leadership", "Fast, boring deploys", "AI-assisted engineering"],
+      "Senior engineer on enterprise platforms for client teams. More ownership, more design decisions, and more time helping the people around me ship with confidence.",
+    learned: ["Technical leadership", "Design decisions", "Client partnership"],
   },
 ];
 

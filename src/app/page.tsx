@@ -8,6 +8,8 @@ import { Journey } from "@/components/Journey";
 import { Work } from "@/components/Work";
 import { Recognition } from "@/components/Recognition";
 import { Contact } from "@/components/Contact";
+import { BugHunt } from "@/components/BugHunt";
+import { ClickSparks } from "@/components/ClickSparks";
 import { awards, certifications, work } from "@/content/site";
 
 export default function Home() {
@@ -18,12 +20,14 @@ export default function Home() {
   const idx = () => String(++n).padStart(2, "0");
   const workIdx = hasWork ? idx() : "";
   const recIdx = hasRecognition ? idx() : "";
+  const playIdx = idx();
   const contactIdx = idx();
 
   return (
     <>
       <ShaderBackground />
       <ScrollProgress />
+      <ClickSparks />
       <Nav hide={[...(hasWork ? [] : ["work"]), ...(hasRecognition ? [] : ["recognition"])]} />
       <main>
         <Hero />
@@ -32,6 +36,7 @@ export default function Home() {
         <Journey />
         {hasWork && <Work index={workIdx} />}
         {hasRecognition && <Recognition index={recIdx} />}
+        <BugHunt index={playIdx} />
       </main>
       <Contact index={contactIdx} />
     </>

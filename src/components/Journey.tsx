@@ -1,25 +1,38 @@
 "use client";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { journey, type JourneyStep, type Logo } from "@/content/site";
 import { SectionHeading } from "./Reveal";
 
 function LogoTile({ logo, org }: { logo: Logo; org: string }) {
+  const [failed, setFailed] = useState(false);
+  const showImg = logo.src && !failed;
   return (
-    <div
+    <motion.div
+      whileHover={{ rotate: [0, -8, 8, 0], scale: 1.08 }}
+      transition={{ duration: 0.5 }}
       className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 md:size-20"
-      style={{ background: `linear-gradient(135deg, ${logo.color}33, #0a0a0b 70%)`, boxShadow: `0 0 40px -10px ${logo.color}` }}
+      style={{
+        background: showImg ? "#ffffff" : `linear-gradient(135deg, ${logo.color}33, #0a0a0b 70%)`,
+        boxShadow: `0 0 40px -10px ${logo.color}`,
+      }}
       title={org}
     >
-      {logo.src ? (
+      {showImg ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={logo.src} alt={`${org} logo`} className="size-10 object-contain" />
+        <img
+          src={logo.src}
+          alt={`${org} logo`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="size-10 object-contain md:size-12"
+        />
       ) : (
         <span className="px-1 text-center text-[13px] font-bold tracking-tight md:text-sm" style={{ color: logo.color }}>
           {logo.mark}
         </span>
       )}
-    </div>
+    </motion.div>
   );
 }
 
