@@ -161,7 +161,7 @@ export function Hero() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-ink-2">
               {site.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={site.photo} alt={`Portrait of ${site.name}`} className="size-full object-cover object-[50%_30%]" />
+                <img src={`${site.photo}?v=2`} alt={`Portrait of ${site.name}`} className="size-full object-cover object-[50%_30%]" />
               ) : (
                 <div className="flex size-full items-center justify-center">
                   <span className="text-7xl font-semibold tracking-tighter text-white/15">{site.initials}</span>
