@@ -1,7 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SectionHeading } from "./Reveal";
 
 type Kind = "bug" | "feature";
 type Entity = { id: number; kind: Kind; emoji: string; x: number; y: number; speed: number };
@@ -11,6 +10,7 @@ const ROUND = 20;
 const BUGS = ["🐛", "🪲", "🐞", "🦗"];
 const FEATURES = ["✨", "🚀", "💎"];
 const BEST_KEY = "bughunt-best";
+export const ARENA = "relative h-[460px] select-none overflow-hidden rounded-3xl border border-white/10 bg-ink/55 backdrop-blur-xl md:h-[520px]";
 
 const rank = (s: number) =>
   s >= 30 ? "Principal Debugger" : s >= 20 ? "Staff Engineer" : s >= 12 ? "On-call Hero" : s >= 5 ? "Senior Bug Wrangler" : "Intern (we all start somewhere)";
@@ -48,7 +48,7 @@ function Critter({ e, onHit }: { e: Entity; onHit: (e: Entity, x: number, y: num
   );
 }
 
-export function BugHunt({ index }: { index: string }) {
+export function BugHunt() {
   const [phase, setPhase] = useState<"idle" | "play" | "done">("idle");
   const [entities, setEntities] = useState<Entity[]>([]);
   const [pops, setPops] = useState<Pop[]>([]);
@@ -119,14 +119,11 @@ export function BugHunt({ index }: { index: string }) {
   const pct = (time / ROUND) * 100;
 
   return (
-    <section id="play" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-32 md:py-44">
-      <SectionHeading index={index} kicker="Take a break" title="Production is on fire." accent="Squash the bugs. Spare the features." />
-
       <motion.div
         key={shake}
         animate={shake ? { x: [0, -10, 10, -6, 6, 0] } : undefined}
         transition={{ duration: 0.35 }}
-        className="relative h-[460px] select-none overflow-hidden rounded-3xl border border-white/10 bg-ink/55 backdrop-blur-xl md:h-[520px]"
+        className={ARENA}
       >
         {/* grid floor */}
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
@@ -212,6 +209,5 @@ export function BugHunt({ index }: { index: string }) {
           )}
         </AnimatePresence>
       </motion.div>
-    </section>
   );
 }
