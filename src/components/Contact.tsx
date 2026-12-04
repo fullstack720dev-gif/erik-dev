@@ -1,57 +1,85 @@
 "use client";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { site } from "@/content/site";
+import { Magnetic } from "./Magnetic";
 import { Reveal } from "./Reveal";
 
-export function Contact({ index = "03" }: { index?: string }) {
+function CopyRow({ label, value, href, icon }: { label: string; value: string; href: string; icon: string }) {
   const [copied, setCopied] = useState(false);
-  const year = new Date().getFullYear();
-
   return (
-    <footer id="contact" className="relative scroll-mt-16 overflow-hidden border-t border-line">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[120px]"
-      />
+    <div className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-ink/55 p-4 pr-3 backdrop-blur-xl transition-colors hover:border-white/25 md:p-5">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-lg">{icon}</span>
+      <a href={href} className="min-w-0 flex-1">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mute">{label}</p>
+        <p className="truncate text-lg font-medium text-paper transition-colors group-hover:text-accent md:text-xl">{value}</p>
+      </a>
+      <button
+        type="button"
+        aria-label={`Copy ${label.toLowerCase()}`}
+        onClick={async () => {
+          await navigator.clipboard.writeText(value);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1600);
+        }}
+        className="relative h-9 w-20 overflow-hidden rounded-full border border-white/10 text-xs text-mute transition-colors hover:text-paper"
+      >
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={String(copied)}
+            initial={{ y: 14, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -14, opacity: 0 }}
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            {copied ? "Copied ✓" : "Copy"}
+          </motion.span>
+        </AnimatePresence>
+      </button>
+    </div>
+  );
+}
+
+export function Contact({ index }: { index: string }) {
+  const year = new Date().getFullYear();
+  return (
+    <footer id="contact" className="relative scroll-mt-16 overflow-hidden">
       <div className="relative mx-auto max-w-6xl px-6 pt-32 pb-12 md:pt-44">
         <Reveal>
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-mute">
             <span className="text-accent">{index}</span> / Contact
           </p>
-          <h2 className="text-[clamp(2.6rem,8vw,7rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
-            Let&apos;s build
+          <h2 className="text-[clamp(2.8rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
+            Got a hard
             <br />
-            <span className="text-accent">something good.</span>
+            problem? <span className="shine">Let&apos;s talk.</span>
           </h2>
+          <p className="mt-8 max-w-xl text-lg text-paper/70">
+            Hiring, building something ambitious, or just want to swap on-call war stories. My inbox is open and I reply fast.
+          </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center">
-          <a
-            href={`mailto:${site.email}`}
-            className="group inline-flex items-center gap-3 rounded-full bg-paper px-6 py-4 text-base font-medium text-ink transition-transform hover:-translate-y-0.5"
-          >
-            {site.email}
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </a>
-          <button
-            type="button"
-            onClick={async () => {
-              await navigator.clipboard.writeText(site.email);
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1800);
-            }}
-            className="relative inline-flex h-14 items-center justify-center overflow-hidden rounded-full border border-line px-6 text-sm text-mute transition-colors hover:text-paper"
-          >
-            <motion.span key={String(copied)} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
-              {copied ? "Copied ✓" : "Copy email"}
-            </motion.span>
-          </button>
+        <Reveal delay={0.1} className="mt-14 grid gap-4 md:grid-cols-2">
+          <CopyRow label="Email" value={site.email} href={`mailto:${site.email}`} icon="✉️" />
+          <CopyRow label="Phone" value={site.phone} href={site.phoneHref} icon="📞" />
         </Reveal>
 
-        <div className="mt-32 flex flex-col gap-6 border-t border-line pt-8 text-sm text-mute md:flex-row md:items-center md:justify-between">
+        <Reveal delay={0.2} className="mt-8 flex flex-wrap items-center gap-4">
+          <Magnetic>
+            <a
+              href={`mailto:${site.email}?subject=Hey%20Brandon`}
+              className="group inline-flex items-center gap-3 rounded-full bg-paper px-7 py-4 text-base font-medium text-ink shadow-[0_0_60px_-10px_rgba(255,106,61,0.8)]"
+            >
+              Start a conversation
+              <span className="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+          </Magnetic>
+          <span className="font-mono text-sm text-mute">📍 {site.location} · open to remote</span>
+        </Reveal>
+
+        <div className="mt-32 flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-mute md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {site.name}
+            © {year} {site.name}. Built with too much coffee.
           </p>
           <ul className="flex gap-6">
             {site.socials.map((s) => (
@@ -61,6 +89,11 @@ export function Contact({ index = "03" }: { index?: string }) {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="#top" className="transition-colors hover:text-paper">
+                Back to top ↑
+              </a>
+            </li>
           </ul>
         </div>
       </div>

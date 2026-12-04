@@ -8,7 +8,7 @@ export function Marquee() {
   const items = [...site.principles, ...site.principles];
 
   return (
-    <motion.div style={{ rotate: skew }} className="relative z-10 -mx-4 overflow-hidden border-y border-line bg-ink-2 py-6">
+    <motion.div style={{ rotate: skew }} className="relative z-10 -mx-4 overflow-hidden border-y border-white/10 bg-ink/60 py-6 backdrop-blur-xl">
       <motion.ul
         className="flex w-max gap-12 whitespace-nowrap"
         animate={{ x: ["0%", "-50%"] }}

@@ -23,7 +23,7 @@ export function Reveal({
   );
 }
 
-export function SectionHeading({ index, kicker, title }: { index: string; kicker: string; title: string }) {
+export function SectionHeading({ index, kicker, title, accent }: { index: string; kicker: string; title: string; accent?: string }) {
   return (
     <Reveal className="mb-16 md:mb-20">
       <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-mute">
@@ -31,6 +31,7 @@ export function SectionHeading({ index, kicker, title }: { index: string; kicker
       </p>
       <h2 className="max-w-3xl text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
         {title}
+        {accent && <span className="block text-mute">{accent}</span>}
       </h2>
     </Reveal>
   );
