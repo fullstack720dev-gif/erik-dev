@@ -7,7 +7,7 @@ export const site = {
   initials: "BM",
   role: "Senior Software Engineer",
   location: "San Diego, CA",
-  url: "https://prometheus-unbound.netlify.app",
+  url: "https://brandon-ma.netlify.app",
   // Photo shown in the intro (file in /public). Set to null to show initials instead.
   photo: "/profile.jpg" as string | null,
 
