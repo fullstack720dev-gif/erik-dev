@@ -1,32 +1,8 @@
-# Node modules
 node_modules/
 .next/
 out/
-dist/
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-.turbo/
-
-# Local environment files
-.env.development.local
-.env.test.local
-.env.production.local
-
-# System files
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+.env*
 .DS_Store
-Thumbs.db
-
-# Editor/IDE settings
-.idea/
-*.swp
-*.swo
-
-# Optional: Exclude build output when using Vercel
-.vercel
-.now
-config.bat
