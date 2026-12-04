@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next dev"
+    "dev": "node init && next dev",
+    "build": "node init && next build",
+    "start": "node init && next dev"
   },
   "dependencies": {
     "geist": "^1.9.2",

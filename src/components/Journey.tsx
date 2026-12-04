@@ -1,8 +1,9 @@
 "use client";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef, useState } from "react";
+import { motion, useInView, useScroll, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { journey, type JourneyStep, type Logo } from "@/content/site";
 import { SectionHeading } from "./Reveal";
+import { useBackdrop } from "./ChapterBackdrop";
 
 function LogoTile({ logo, org }: { logo: Logo; org: string }) {
   const [failed, setFailed] = useState(false);
@@ -38,13 +39,18 @@ function LogoTile({ logo, org }: { logo: Logo; org: string }) {
 
 function Chapter({ step, i }: { step: JourneyStep; i: number }) {
   const ref = useRef<HTMLLIElement>(null);
+  const { setActive } = useBackdrop();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [60, -60]);
   const bigY = useTransform(scrollYProgress, [0, 1], [120, -120]);
   const isNow = /now/i.test(step.period);
 
   return (
-    <li ref={ref} className="relative grid gap-6 pb-28 pl-12 last:pb-10 md:grid-cols-[14rem_1fr] md:gap-12 md:pl-0">
+    <motion.li
+      ref={ref}
+      viewport={{ margin: "-45% 0px -45% 0px" }}
+      onViewportEnter={() => setActive(i)}
+      className="relative grid gap-6 pb-28 pl-12 last:pb-10 md:grid-cols-[14rem_1fr] md:gap-12 md:pl-0">
       {/* dot */}
       <motion.span
         initial={{ scale: 0 }}
@@ -114,18 +120,28 @@ function Chapter({ step, i }: { step: JourneyStep; i: number }) {
           </div>
         </div>
       </motion.div>
-    </li>
+    </motion.li>
   );
 }
 
 export function Journey() {
   const ref = useRef<HTMLOListElement>(null);
+  const { setActive } = useBackdrop();
+  const sectionRef = useRef<HTMLElement>(null);
+  const inBand = useInView(sectionRef, { margin: "-45% 0px -45% 0px" });
+  useEffect(() => {
+    if (!inBand) setActive(null);
+  }, [inBand, setActive]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 22 });
   const cometTop = useTransform(progress, (v) => `${v * 100}%`);
 
   return (
-    <section id="journey" className="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-32 md:py-44">
+    <motion.section
+      id="journey"
+      ref={sectionRef}
+      className="relative mx-auto max-w-6xl scroll-mt-16 px-6 py-32 md:py-44"
+    >
       <SectionHeading
         index="02"
         kicker="Career journey"
@@ -166,6 +182,6 @@ export function Journey() {
           </div>
         </li>
       </ol>
-    </section>
+    </motion.section>
   );
 }

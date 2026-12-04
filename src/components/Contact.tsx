@@ -1,9 +1,10 @@
 "use client";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { site } from "@/content/site";
+import { journey, site } from "@/content/site";
 import { Magnetic } from "./Magnetic";
 import { Reveal } from "./Reveal";
+import { ContactForm } from "./ContactForm";
 
 function CopyRow({ label, value, href, icon }: { label: string; value: string; href: string; icon: string }) {
   const [copied, setCopied] = useState(false);
@@ -77,7 +78,25 @@ export function Contact({ index }: { index: string }) {
           <span className="font-mono text-sm text-mute">📍 {site.location} · open to remote</span>
         </Reveal>
 
-        <div className="mt-32 flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-mute md:flex-row md:items-center md:justify-between">
+        <Reveal delay={0.25} className="mt-10">
+          <ContactForm />
+        </Reveal>
+
+        <p className="mt-32 text-[11px] leading-relaxed text-mute/70">
+          Background photos:{" "}
+          {journey
+            .filter((j) => j.photo)
+            .map((j, i, arr) => (
+              <span key={j.org}>
+                <a href={j.photo!.page} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:text-paper">
+                  {j.photo!.caption}
+                </a>{" "}
+                ({j.photo!.credit}){i < arr.length - 1 ? " · " : ""}
+              </span>
+            ))}
+          . Used for illustration; no endorsement implied.
+        </p>
+        <div className="mt-6 flex flex-col gap-6 border-t border-white/10 pt-8 text-sm text-mute md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {site.name}. Built with too much coffee.
           </p>
