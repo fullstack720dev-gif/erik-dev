@@ -3,13 +3,15 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { site } from "@/content/site";
 
-const links = [
-  { href: "#journey", label: "Journey" },
-  { href: "#work", label: "Work" },
-  { href: "#contact", label: "Contact" },
+const allLinks = [
+  { href: "#journey", label: "Journey", key: "journey" },
+  { href: "#work", label: "Work", key: "work" },
+  { href: "#recognition", label: "Recognition", key: "recognition" },
+  { href: "#play", label: "Arcade", key: "play" },
+  { href: "#contact", label: "Contact", key: "contact" },
 ];
 
-export function Nav({ showWork = true }: { showWork?: boolean }) {
+export function Nav({ hide = [] }: { hide?: string[] }) {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 24));
@@ -29,7 +31,7 @@ export function Nav({ showWork = true }: { showWork?: boolean }) {
           <span className="text-accent">.</span>
         </a>
         <ul className="flex items-center gap-1 text-sm">
-          {links.filter((l) => showWork || l.href !== "#work").map((l) => (
+          {allLinks.filter((l) => !hide.includes(l.key)).map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}

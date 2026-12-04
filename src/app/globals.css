@@ -29,6 +29,19 @@ body {
   color: var(--color-ink);
 }
 
+.shine {
+  background: linear-gradient(90deg, #ff6a3d, #ffc29e, #ff6a3d, #b49bff, #ff6a3d);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 300% 0; }
+}
+
 .grain::before {
   content: "";
   position: fixed;

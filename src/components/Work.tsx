@@ -18,7 +18,7 @@ function Card({ item, i }: { item: WorkItem; i: number }) {
           x.set(e.clientX - r.left);
           y.set(e.clientY - r.top);
         }}
-        className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-ink-2 p-8 transition-colors duration-500 hover:border-paper/20 md:p-10"
+        className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink/55 backdrop-blur-xl p-8 transition-colors duration-500 hover:border-paper/20 md:p-10"
       >
         <motion.div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: spotlight }} />
         <div className="relative flex items-start justify-between font-mono text-xs text-mute">
@@ -46,10 +46,10 @@ function Card({ item, i }: { item: WorkItem; i: number }) {
   );
 }
 
-export function Work() {
+export function Work({ index }: { index: string }) {
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-16 px-6 py-32 md:py-44">
-      <SectionHeading index="02" kicker="Selected work" title="A few things I've built and shipped." />
+      <SectionHeading index={index} kicker="Selected work" title="Things I've built and shipped." accent="Some of it you've probably used." />
       <div className="grid gap-5 md:grid-cols-2">
         {work.map((item, i) => (
           <div key={i} className={i === 0 ? "md:col-span-2" : ""}>
