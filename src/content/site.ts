@@ -51,7 +51,17 @@ export type Logo = {
   src?: string;
 };
 
+export type Photo = {
+  // Tried in order; the layer hides itself if none load.
+  srcs: string[];
+  caption: string;
+  credit: string;
+  // Source page with the photo's author and license.
+  page: string;
+};
+
 export type JourneyStep = {
+  photo?: Photo;
   chapter: string;
   period: string;
   title: string;
@@ -69,6 +79,12 @@ export const journey: JourneyStep[] = [
     period: "2013 — 2017",
     title: "B.S. Computer Science",
     org: "San Diego State University",
+    photo: {
+      srcs: ["https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Hepner_Hall%2C_San_Diego_State_University.jpg/1280px-Hepner_Hall%2C_San_Diego_State_University.jpg", "https://upload.wikimedia.org/wikipedia/commons/c/cc/Hepner_Hall%2C_San_Diego_State_University.jpg"],
+      caption: "Hepner Hall, San Diego State University",
+      credit: "Wikimedia Commons",
+      page: "https://commons.wikimedia.org/wiki/File:Hepner_Hall,_San_Diego_State_University.jpg",
+    },
     place: "San Diego, CA",
     logo: { mark: "SDSU", color: "#c41230", src: "https://www.google.com/s2/favicons?sz=128&domain=sdsu.edu" },
     story:
@@ -80,6 +96,12 @@ export const journey: JourneyStep[] = [
     period: "Summer 2016",
     title: "Software Engineering Intern",
     org: "Microsoft",
+    photo: {
+      srcs: ["https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Aerial_Microsoft_West_Campus_August_2009.jpg/1280px-Aerial_Microsoft_West_Campus_August_2009.jpg", "https://upload.wikimedia.org/wikipedia/commons/d/d6/Aerial_Microsoft_West_Campus_August_2009.jpg"],
+      caption: "Microsoft campus, Redmond",
+      credit: "Jelson25 / Wikimedia Commons",
+      page: "https://commons.wikimedia.org/wiki/File:Aerial_Microsoft_West_Campus_August_2009.jpg",
+    },
     place: "San Diego, CA",
     logo: { mark: "MSFT", color: "#00a4ef", src: "/logos/microsoft.svg" },
     story:
@@ -91,6 +113,12 @@ export const journey: JourneyStep[] = [
     period: "2017 — 2020",
     title: "Software Engineer II",
     org: "Cisco",
+    photo: {
+      srcs: ["https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ciscosystemsheadquarters.jpg/1280px-Ciscosystemsheadquarters.jpg", "https://upload.wikimedia.org/wikipedia/commons/4/45/Ciscosystemsheadquarters.jpg"],
+      caption: "Cisco headquarters, San Jose",
+      credit: "Wikimedia Commons",
+      page: "https://commons.wikimedia.org/wiki/File:Ciscosystemsheadquarters.jpg",
+    },
     place: "San Jose, CA",
     logo: { mark: "cisco", color: "#049fd9", src: "/logos/cisco.svg" },
     story:
@@ -102,6 +130,12 @@ export const journey: JourneyStep[] = [
     period: "2020 — 2023",
     title: "Senior Software Engineer",
     org: "Datavant",
+    photo: {
+      srcs: ["https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/San_Francisco_skyline_from_Coit_Tower.jpg/1280px-San_Francisco_skyline_from_Coit_Tower.jpg", "https://upload.wikimedia.org/wikipedia/commons/6/6a/San_Francisco_skyline_from_Coit_Tower.jpg"],
+      caption: "San Francisco skyline",
+      credit: "Supercarwaar / Wikimedia Commons, CC BY-SA 4.0",
+      page: "https://commons.wikimedia.org/wiki/File:San_Francisco_skyline_from_Coit_Tower.jpg",
+    },
     place: "San Francisco, CA · Remote",
     logo: { mark: "datavant", color: "#7b61ff", src: "https://www.google.com/s2/favicons?sz=128&domain=datavant.com" },
     story:
@@ -113,6 +147,12 @@ export const journey: JourneyStep[] = [
     period: "2023 — Nov 2026",
     title: "Senior Software Engineer",
     org: "Xoriant",
+    photo: {
+      srcs: ["https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/AlumRockViewSiliconValley_w.jpg/1280px-AlumRockViewSiliconValley_w.jpg", "https://upload.wikimedia.org/wikipedia/commons/3/38/AlumRockViewSiliconValley_w.jpg"],
+      caption: "Silicon Valley",
+      credit: "Wikimedia Commons",
+      page: "https://commons.wikimedia.org/wiki/File:AlumRockViewSiliconValley_w.jpg",
+    },
     place: "Sunnyvale, CA · Remote",
     logo: { mark: "xoriant", color: "#ff6a3d", src: "https://www.google.com/s2/favicons?sz=128&domain=xoriant.com" },
     story:
