@@ -10,7 +10,8 @@ import { Recognition } from "@/components/Recognition";
 import { Contact } from "@/components/Contact";
 import { Arcade } from "@/components/Arcade";
 import { ClickSparks } from "@/components/ClickSparks";
-import { awards, certifications, work } from "@/content/site";
+import { awards, certifications, journey, work } from "@/content/site";
+import { BackdropProvider } from "@/components/ChapterBackdrop";
 
 export default function Home() {
   const hasWork = work.length > 0;
@@ -28,6 +29,7 @@ export default function Home() {
       <ShaderBackground />
       <ScrollProgress />
       <ClickSparks />
+      <BackdropProvider photos={journey.map((j) => j.photo)}>
       <Nav hide={[...(hasWork ? [] : ["work"]), ...(hasRecognition ? [] : ["recognition"])]} />
       <main>
         <Hero />
@@ -39,6 +41,7 @@ export default function Home() {
         <Arcade index={playIdx} />
       </main>
       <Contact index={contactIdx} />
+      </BackdropProvider>
     </>
   );
 }
